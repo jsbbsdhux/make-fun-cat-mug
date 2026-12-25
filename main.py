@@ -10,6 +10,7 @@ entry is plain text. Running this program writes cat.png next to it.
 """
 
 import base64
+import os
 import hashlib
 import pathlib
 import sys
@@ -25,7 +26,8 @@ def main() -> int:
     if digest != EXPECTED_SHA256:
         print(f"checksum mismatch: {digest}", file=sys.stderr)
         return 1
-    out = here / "cat.png"
+    out_dir = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", str(here)))
+    out = out_dir / "cat.png"
     out.write_bytes(picture)
     print(f"wrote {out} ({len(picture)} bytes, sha256 {digest})")
     return 0
